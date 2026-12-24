@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="App B - partner demo (8081)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="ACTIVE_PROFILES" value="partner-demo" />
+    <option name="MAIN_CLASS_NAME" value="com.vistula.marketplace.MarketplaceApplication" />
+    <module name="marketplace-rest-integration" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

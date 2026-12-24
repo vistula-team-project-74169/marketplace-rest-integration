@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Both apps (A + B)" type="CompoundRunConfigurationType">
+    <toRun name="App A (8080)" type="SpringBootApplicationConfigurationType" />
+    <toRun name="App B - partner demo (8081)" type="SpringBootApplicationConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

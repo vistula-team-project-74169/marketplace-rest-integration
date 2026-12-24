@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · ' + ${app.name}">Marketplace</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/}" th:text="${app.name}">Marketplace</a>
+    <nav>
+        <a th:href="@{/}">Products</a>
+        <a th:href="@{/products/new}">Add product</a>
+        <a th:href="@{/api/products}" target="_blank">API: /api/products</a>
+        <a th:href="@{/api/external-products}" target="_blank">API: /api/external-products</a>
+    </nav>
+</header>
+
+<footer th:fragment="footer" class="footer">
+    <span>Student ID <strong th:text="${app.studentId}">00000</strong></span>
+    <span th:if="${!#strings.isEmpty(partner.studentId)}">· Partner ID <strong th:text="${partner.studentId}">00000</strong></span>
+    <span th:if="${!#strings.isEmpty(partner.appUrl)}">· <a th:href="${partner.appUrl}" target="_blank">Partner application</a></span>
+    <span th:if="${!#strings.isEmpty(app.githubUrl)}">· <a th:href="${app.githubUrl}" target="_blank">GitHub</a></span>
+    <span>· v<span th:text="${app.version}">1.0.0</span></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="App A (8080)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="MAIN_CLASS_NAME" value="com.vistula.marketplace.MarketplaceApplication" />
+    <module name="marketplace-rest-integration" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

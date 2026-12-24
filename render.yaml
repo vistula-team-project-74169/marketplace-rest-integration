@@ -1,0 +1,27 @@
+# Render Blueprint (https://render.com/docs/blueprint-spec)
+# New > Blueprint > select this repository. Then fill in the secret values in the dashboard.
+services:
+  - type: web
+    name: vistula-marketplace-74169
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        sync: false      # e.g. jdbc:postgresql://ep-xxx.eu-central-1.aws.neon.tech/neondb?sslmode=require
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: PARTNER_BASE_URL
+        sync: false      # e.g. https://partner-app.onrender.com
+      - key: PARTNER_STUDENT_ID
+        sync: false
+      - key: PARTNER_NAME
+        sync: false
+      - key: PARTNER_APP_URL
+        sync: false
+      - key: PARTNER_GITHUB_URL
+        sync: false

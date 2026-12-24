@@ -1,0 +1,58 @@
+### IntelliJ HTTP Client - click the green arrow next to a request.
+@host = http://localhost:8080
+
+### All local products
+GET {{host}}/api/products
+
+### Filter by name
+GET {{host}}/api/products?name=mouse
+
+### One product
+GET {{host}}/api/products/1
+
+### Create a product
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Webcam HD",
+  "description": "1080p webcam with microphone",
+  "category": "Electronics",
+  "price": 189.99,
+  "currency": "PLN",
+  "stock": 12
+}
+
+### Update a product
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "description": "Ergonomic 2.4 GHz mouse with silent clicks",
+  "category": "Electronics",
+  "price": 69.99,
+  "currency": "PLN",
+  "stock": 40
+}
+
+### Delete a product
+DELETE {{host}}/api/products/5
+
+### Invalid data -> 400
+POST {{host}}/api/products
+Content-Type: application/json
+
+{ "name": "", "price": -1, "currency": "zl", "stock": -2 }
+
+### Not found -> 404
+GET {{host}}/api/products/999
+
+### What our backend receives from the partner API
+GET {{host}}/api/external-products
+
+### Application info
+GET {{host}}/api/info
+
+### Health
+GET {{host}}/actuator/health

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head(${productId} == null ? 'New product' : 'Edit product')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+
+<main class="container narrow">
+    <section class="panel local">
+        <h1 th:text="${productId} == null ? 'New product' : 'Edit product #' + ${productId}">Product</h1>
+
+        <form th:object="${form}" method="post"
+              th:action="${productId} == null ? @{/products} : @{/products/{id}(id=${productId})}">
+            <label>Name *
+                <input type="text" th:field="*{name}" maxlength="100" required>
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </label>
+            <label>Category
+                <input type="text" th:field="*{category}" maxlength="50">
+                <span class="error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></span>
+            </label>
+            <label>Description
+                <textarea th:field="*{description}" rows="3" maxlength="1000"></textarea>
+                <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+            </label>
+            <div class="row">
+                <label>Price *
+                    <input type="number" th:field="*{price}" step="0.01" min="0" required>
+                    <span class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+                </label>
+                <label>Currency *
+                    <input type="text" th:field="*{currency}" maxlength="3" required>
+                    <span class="error" th:if="${#fields.hasErrors('currency')}" th:errors="*{currency}"></span>
+                </label>
+                <label>Stock *
+                    <input type="number" th:field="*{stock}" step="1" min="0" required>
+                    <span class="error" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></span>
+                </label>
+            </div>
+            <div class="form-actions">
+                <button class="btn" type="submit">Save</button>
+                <a class="btn btn-light" th:href="@{/}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
