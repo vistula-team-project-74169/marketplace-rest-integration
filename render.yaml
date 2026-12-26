@@ -2,7 +2,7 @@
 # New > Blueprint > select this repository. Then fill in the secret values in the dashboard.
 services:
   - type: web
-    name: vistula-marketplace-74169
+    name: marketplace-rest-integration
     runtime: docker
     plan: free
     healthCheckPath: /actuator/health
@@ -10,7 +10,7 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
       - key: SPRING_DATASOURCE_URL
-        sync: false      # e.g. jdbc:postgresql://ep-xxx.eu-central-1.aws.neon.tech/neondb?sslmode=require
+        sync: false      # e.g. jdbc:postgresql://<session-pooler-host>:5432/postgres?sslmode=require
       - key: SPRING_DATASOURCE_USERNAME
         sync: false
       - key: SPRING_DATASOURCE_PASSWORD

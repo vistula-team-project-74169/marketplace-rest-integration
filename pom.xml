@@ -58,7 +58,7 @@
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
         </dependency>
-        <!-- Production database (e.g. free Neon / Render PostgreSQL) -->
+        <!-- Production database (e.g. free Supabase PostgreSQL) -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>

@@ -4,7 +4,7 @@
 |---|---|
 | **Student ID** | **74169** |
 | **Partner's student ID** | *to be added (no partner assigned yet)* |
-| **My deployed application** | https://vistula-marketplace-74169.onrender.com <!-- TODO: replace after deployment --> |
+| **My deployed application** | https://marketplace-rest-integration.onrender.com |
 | **Partner's deployed application** | *to be added* |
 | **Partner's GitHub repository** | *to be added* |
 | **My GitHub repository** | https://github.com/vistula-team-project-74169/marketplace-rest-integration |
@@ -39,7 +39,7 @@
 | Framework | Spring Boot 4 (Web MVC, Data JPA, Validation, Actuator) |
 | Web interface | Thymeleaf (server-side HTML) + CSS |
 | REST client | Spring `RestClient` with connect/read timeouts |
-| Database | PostgreSQL in production (Neon, free tier); H2 file database locally |
+| Database | PostgreSQL in production (Supabase, free tier); H2 file database locally |
 | Build | Maven (wrapper included, no installation needed) |
 | Hosting | Render (free web service, Docker) |
 | Tests | JUnit 5, MockMvc, plus a test that starts two real instances |
@@ -123,7 +123,7 @@ flowchart LR
 
 ## 4. REST API documentation
 
-Base URL: `https://vistula-marketplace-74169.onrender.com` (locally `http://localhost:8080`).
+Base URL: `https://marketplace-rest-integration.onrender.com` (locally `http://localhost:8080`).
 All bodies are JSON (`Content-Type: application/json`). Ready-made requests: [`api-requests.http`](api-requests.http).
 
 | Method | Endpoint | Description | Success | Errors |
@@ -158,7 +158,7 @@ This is the format both applications agreed to expose on `GET /api/products` (de
 **GET /api/products** → `200 OK`
 
 ```bash
-curl https://vistula-marketplace-74169.onrender.com/api/products
+curl https://marketplace-rest-integration.onrender.com/api/products
 ```
 
 ```json
@@ -196,7 +196,7 @@ curl https://vistula-marketplace-74169.onrender.com/api/products
 **POST /api/products** → `201 Created`, header `Location: /api/products/6`
 
 ```bash
-curl -i -X POST https://vistula-marketplace-74169.onrender.com/api/products \
+curl -i -X POST https://marketplace-rest-integration.onrender.com/api/products \
      -H "Content-Type: application/json" \
      -d '{"name":"Webcam HD","description":"1080p webcam","category":"Electronics","price":189.99,"currency":"PLN","stock":12}'
 ```
@@ -348,11 +348,12 @@ The local database is the file `./data/marketplace-8080.mv.db`. Delete the `data
 
 ---
 
-## 7. Deployment (Render + Neon, both free)
+## 7. Deployment (Render + Supabase, both free)
 
-1. **Database:** create a free PostgreSQL project at https://neon.tech and copy the connection details
+1. **Database:** create a free project at https://supabase.com and copy the **Session pooler** details
    (JDBC form: `jdbc:postgresql://<host>/<db>?sslmode=require`, user, password).
-   Neon's free tier does not expire, unlike Render's free PostgreSQL (30 days).
+   The username must include the project reference (`postgres.<project-ref>`), otherwise the pooler answers
+   `no tenant identifier provided`. Supabase pauses free projects after about a week without activity.
 2. **App:** https://render.com → *New → Blueprint* → select this repository (`render.yaml` is detected),
    or *New → Web Service → Docker*. Set the environment variables:
    `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
