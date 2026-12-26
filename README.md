@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Student ID** | **74169** |
-| **Partner's student ID** | *to be added (no partner assigned yet)* |
+| **Partner's student ID** | **73599** |
 | **My deployed application** | https://marketplace-rest-integration.onrender.com |
-| **Partner's deployed application** | *to be added* |
-| **Partner's GitHub repository** | *to be added* |
+| **Partner's deployed application** | https://vistula-marketplace-rest-integration.onrender.com |
+| **Partner's GitHub repository** | https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration |
 | **My GitHub repository** | https://github.com/vistula-team-project-74169/marketplace-rest-integration |
 
 ---
@@ -58,7 +58,7 @@ flowchart LR
         BA <--> DA
     end
 
-    subgraph B["Application B: partner application (partner student, to be added)"]
+    subgraph B["Application B: partner application (student 73599)"]
         UB["Web interface<br/>Own products | External supplier products"]
         BB["Partner backend<br/>/api/products (local only)<br/>REST client"]
         DB[("Database B<br/>products")]
@@ -100,24 +100,24 @@ flowchart LR
 
 ## 3. Screenshots
 
-> The screenshots below come from the local two-instance demo (see section 6).
-> <!-- TODO: replace with screenshots of the deployed apps once the partner integration is live -->
+> The first two screenshots show the two deployed applications connected to each other.
+> The last two come from the local demo (section 6), where the partner can be switched off.
 
-**Current state: no partner connected yet (local features fully working)**
-
-![No partner yet](docs/screenshots/00-no-partner-yet.png)
-
-**Local products and external supplier products (partner online)**
+**My deployed application: local products and my partner's products**
 
 ![Local and external data](docs/screenshots/01-app-a-local-and-external.png)
 
-**The partner application showing my products as its external data (the other direction)**
+**My partner's deployed application (73599) showing my products as its external data**
 
 ![Partner view](docs/screenshots/02-app-b-partner-view.png)
 
 **Partner API unavailable: local features keep working, the last copy of the partner data is shown greyed out**
 
 ![Partner down](docs/screenshots/03-app-a-partner-down.png)
+
+**Before a partner is configured**
+
+![No partner yet](docs/screenshots/00-no-partner-yet.png)
 
 ---
 
@@ -240,11 +240,11 @@ curl -i -X POST https://marketplace-rest-integration.onrender.com/api/products \
   "available": true,
   "stale": false,
   "products": [
-    { "id": "1", "name": "Office Chair", "description": "Mesh chair with lumbar support",
-      "category": "Furniture", "price": 599.0, "currency": "PLN", "stock": 8 }
+    { "id": "1", "name": "USB-C Charger 65W", "description": "Fast charger for laptops and phones",
+      "category": "Electronics", "price": 129.99, "currency": "PLN", "stock": 25 }
   ],
   "message": "Loaded 1 products from the partner API.",
-  "source": "https://PARTNER-APP-URL/api/products",
+  "source": "https://vistula-marketplace-rest-integration.onrender.com/api/products",
   "fetchedAt": "2026-12-21T18:05:04.692855900Z"
 }
 ```
@@ -257,7 +257,7 @@ curl -i -X POST https://marketplace-rest-integration.onrender.com/api/products \
   "stale": true,
   "products": [ "... last good copy ..." ],
   "message": "Partner API is unreachable or did not answer in time. Showing the last copy received.",
-  "source": "https://PARTNER-APP-URL/api/products",
+  "source": "https://vistula-marketplace-rest-integration.onrender.com/api/products",
   "fetchedAt": "2026-12-21T18:05:04.692855900Z"
 }
 ```
@@ -270,7 +270,7 @@ curl -i -X POST https://marketplace-rest-integration.onrender.com/api/products \
   "application": "Vistula Marketplace",
   "version": "1.0.0",
   "productsEndpoint": "/api/products",
-  "partner": { "studentId": "", "name": "External supplier", "baseUrl": "" }
+  "partner": { "studentId": "73599", "name": "Vistula Marketplace 73599", "baseUrl": "https://vistula-marketplace-rest-integration.onrender.com" }
 }
 ```
 
@@ -321,10 +321,10 @@ The partner JSON reader is tolerant: it also accepts an object wrapping the arra
 Point the app at the real partner instead of the local demo:
 
 ```bash
-PARTNER_BASE_URL=https://PARTNER-APP-URL ./mvnw spring-boot:run
+PARTNER_BASE_URL=https://vistula-marketplace-rest-integration.onrender.com ./mvnw spring-boot:run
 ```
 
-PowerShell: `$env:PARTNER_BASE_URL="https://PARTNER-APP-URL"; .\mvnw.cmd spring-boot:run`
+PowerShell: `$env:PARTNER_BASE_URL="https://vistula-marketplace-rest-integration.onrender.com"; .\mvnw.cmd spring-boot:run`
 
 | URL | What |
 |---|---|
@@ -357,7 +357,7 @@ The local database is the file `./data/marketplace-8080.mv.db`. Delete the `data
 2. **App:** https://render.com → *New → Blueprint* → select this repository (`render.yaml` is detected),
    or *New → Web Service → Docker*. Set the environment variables:
    `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`.
-   Later, once you have a partner, add `PARTNER_BASE_URL`, `PARTNER_STUDENT_ID`, `PARTNER_NAME`,
+   To connect the partner, add `PARTNER_BASE_URL`, `PARTNER_STUDENT_ID`, `PARTNER_NAME`,
    `PARTNER_APP_URL`, `PARTNER_GITHUB_URL`. Render restarts the app and the partner section goes live.
 3. Tables are created automatically on the first start and filled with sample products.
 4. Check `https://<your-app>.onrender.com/actuator/health` → `{"status":"UP"}`.

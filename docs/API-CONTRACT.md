@@ -62,7 +62,7 @@ An empty shop returns `[]`.
 
 | | Application A | Application B |
 |---|---|---|
-| Student ID | 74169 | PARTNER_ID |
-| Base URL | https://marketplace-rest-integration.onrender.com | https://PARTNER-APP-URL |
+| Student ID | 74169 | 73599 |
+| Base URL | https://marketplace-rest-integration.onrender.com | https://vistula-marketplace-rest-integration.onrender.com |
 | Products endpoint | `/api/products` | `/api/products` |
-| Repository | https://github.com/vistula-team-project-74169/marketplace-rest-integration | https://github.com/PARTNER/PARTNER-REPO |
+| Repository | https://github.com/vistula-team-project-74169/marketplace-rest-integration | https://github.com/vistula-team-project-73599/vistula-marketplace-rest-integration |
